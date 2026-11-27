@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="hy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070b1c">
+  <title>Behind the Door</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ===== ԳԼԽԱՎՈՐ ԷՋ ===== -->
+  <section id="screen-title" class="screen active">
+    <canvas id="titleSnow"></canvas>
+    <div class="title-box">
+      <img class="logo" src="logo.png" alt="logo">
+      <h1 data-i18n="meta.title">Դռան Հետևում</h1>
+      <p class="sub" data-i18n="meta.sub"></p>
+      <div class="menu" id="menuBtns"></div>
+      <div class="lang-row" id="langRow"></div>
+    </div>
+    <div class="title-row" id="titleRow"></div>
+  </section>
+
+  <!-- ===== ԽԱՂ ===== -->
+  <section id="screen-game" class="screen">
+    <header id="hud">
+      <div class="hud-l">
+        <span id="hudPhase" class="chip">Երեկո</span>
+      </div>
+      <div class="hud-m">
+        <span id="hudEnergy" data-i18n-title="hud.energy"></span>
+        <span id="hudMoney" class="chip" data-i18n-title="hud.moneyTip">0 դր.</span>
+        <span id="hudInside" class="chip" data-i18n-title="hud.inside">🏠 0</span>
+      </div>
+      <div class="hud-r">
+        <button id="btnJournal" class="icon" data-i18n-title="hud.journal">📓</button>
+        <button id="btnSettings" class="icon" data-i18n-title="m.settings">⚙</button>
+        <button id="btnMute" class="icon" data-i18n-title="hud.sound">🔊</button>
+        <button id="btnMenu" class="icon" data-i18n-title="hud.menu">☰</button>
+      </div>
+    </header>
+    <main>
+      <div id="stageWrap">
+        <div id="stage">
+          <canvas id="bg" width="320" height="180"></canvas>
+          <div id="sprites" class="sprites"></div>
+          <canvas id="fg" width="320" height="180"></canvas>
+          <div id="vignette"></div>
+          <div id="flash" class="flash"></div>
+          <div id="banner"></div>
+          <div id="closeup" hidden><canvas id="cuCanvas" width="200" height="120"></canvas><img id="cuPortrait" alt="" hidden><div id="cuCap"></div></div>
+        </div>
+      </div>
+      <section id="panel">
+        <div id="dialog">
+          <img id="portrait" alt="" hidden>
+          <div class="dtxt">
+            <div id="speaker"></div>
+            <p id="text"></p>
+          </div>
+        </div>
+        <div id="signs" title="" hidden></div>
+        <div id="notes"></div>
+        <div id="actions"></div>
+      </section>
+    </main>
+  </section>
+
+  <!-- ===== ԱՎԱՐՏ ===== -->
+  <section id="screen-end" class="screen">
+    <canvas id="endSnow"></canvas>
+    <div class="end-box">
+      <div id="endBadge" class="badge"></div>
+      <h2 id="endTitle"></h2>
+      <div id="endArt" class="end-art"></div>
+      <div id="endText"></div>
+      <div id="endSurv"></div>
+      <div id="endStats" class="stats"></div>
+      <div class="menu" id="endBtns"></div>
+    </div>
+  </section>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <h2 id="mTitle"></h2>
+      <div id="mBody"></div>
+      <div id="mBtns" class="menu"></div>
+    </div>
+  </div>
+  <div id="toast"></div>
+</div>
+
+<script src="util.js"></script>
+<script src="save.js"></script>
+<script src="i18n.js"></script>
+<script src="lang-hy.js"></script>
+<script src="lang-en.js"></script>
+<script src="lang-ru.js"></script>
+<script src="lang-fr.js"></script>
+<script src="audio.js"></script>
+<script src="data-traits.js"></script>
+<script src="data-guests.js"></script>
+<script src="data-news.js"></script>
+<script src="data-endings.js"></script>
+<script src="state.js"></script>
+<script src="scene.js"></script>
+<script src="closeup.js"></script>
+<script src="ui.js"></script>
+<script src="dialog.js"></script>
+<script src="phase-news.js"></script>
+<script src="phase-door.js"></script>
+<script src="phase-day.js"></script>
+<script src="phase-sleep.js"></script>
+<script src="game.js"></script>
+<script src="screens.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
